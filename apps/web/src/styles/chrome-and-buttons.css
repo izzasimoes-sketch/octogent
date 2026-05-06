@@ -84,13 +84,26 @@
 }
 
 .action-button--primary {
-  --action-button-border: var(--border-subtle);
-  --action-button-bg: color-mix(in srgb, var(--accent-primary) 88%, #ffd7a0 12%);
-  --action-button-color: #121212;
+  --action-button-border: transparent;
+  --action-button-bg: var(--gradient-signature);
+  --action-button-color: #ffffff;
   --action-button-font-size: 0.68rem;
-  --action-button-padding-y: 0.2rem;
-  --action-button-padding-x: 0.42rem;
-  --action-button-letter-spacing: 0.08em;
+  --action-button-padding-y: 0.22rem;
+  --action-button-padding-x: 0.5rem;
+  --action-button-letter-spacing: 0.04em;
+  background: var(--gradient-signature);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-glow-purple), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.action-button--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 36px -8px rgba(99, 91, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .action-button--accent {
@@ -156,14 +169,26 @@
 }
 
 .chrome-create-terminal {
-  --action-button-border: var(--border-subtle);
-  --action-button-bg: color-mix(in srgb, var(--accent-primary) 88%, #ffd7a0 12%);
-  --action-button-color: #121212;
+  --action-button-border: transparent;
+  --action-button-color: #ffffff;
   --action-button-font-size: 0.68rem;
-  --action-button-letter-spacing: 0.07em;
+  --action-button-letter-spacing: 0.04em;
   --action-button-line-height: 1.25;
-  --action-button-padding-y: 0.23rem;
-  --action-button-padding-x: 0.44rem;
+  --action-button-padding-y: 0.26rem;
+  --action-button-padding-x: 0.55rem;
+  background: var(--gradient-signature);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-glow-purple), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.chrome-create-terminal:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 36px -8px rgba(99, 91, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .chrome-create-terminal--worktree {

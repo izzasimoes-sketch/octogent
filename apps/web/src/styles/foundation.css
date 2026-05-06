@@ -1,57 +1,121 @@
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 :root {
-  --bg-canvas: #000000;
-  --bg-surface-1: #040404;
-  --bg-surface-2: #191919;
-  --border-subtle: #5c5c5c;
-  --text-primary: #f0f0f0;
-  --text-secondary: #c8c8c8;
-  --accent-primary: #faa32c;
-  --term-red: #880f1e;
-  --term-green: #33ff66;
-  --term-blue: #1e59a3;
-  --term-warning: #ffb020;
-  --control-border-strong: #121212;
-  --control-bg-strong: #000000;
-  --sidebar-canvas: color-mix(in srgb, var(--bg-surface-1) 84%, #131a23 16%);
-  --sidebar-panel: color-mix(in srgb, var(--bg-surface-1) 78%, #1b2430 22%);
-  --sidebar-card: color-mix(in srgb, var(--bg-surface-1) 82%, #16202a 18%);
-  --sidebar-header: color-mix(in srgb, var(--bg-surface-2) 72%, #212c3a 28%);
-  --sidebar-row: color-mix(in srgb, var(--bg-surface-1) 88%, #121a22 12%);
-  --sidebar-row-hover: color-mix(in srgb, var(--sidebar-row) 76%, #263445 24%);
-  --sidebar-row-active: color-mix(in srgb, var(--sidebar-row) 62%, #2c4055 38%);
-  --sidebar-border: color-mix(in srgb, var(--border-subtle) 72%, #313d4d 28%);
-  --sidebar-border-strong: color-mix(in srgb, var(--border-subtle) 48%, #3a4f66 52%);
-  --sidebar-text-muted: color-mix(in srgb, var(--text-secondary) 84%, #9eb2c8 16%);
-  --terminal-bg: #101722;
-  --terminal-header-bg-top: #4b607d;
-  --terminal-header-bg-bottom: #3d516b;
-  --terminal-header-text: #eef3fb;
-  --terminal-scrollbar-track: color-mix(in srgb, var(--terminal-bg) 88%, #0f1622 12%);
-  --terminal-scrollbar-thumb: color-mix(in srgb, var(--accent-primary) 34%, var(--terminal-bg) 66%);
+  /* Stripe brand */
+  --stripe-blurple: #635bff;
+  --stripe-purple: #7a73ff;
+  --stripe-violet: #a06cd5;
+  --stripe-pink: #ff80b5;
+  --stripe-coral: #ff6b9d;
+  --stripe-orange: #ffb178;
+
+  /* Signature multi-stop gradient */
+  --gradient-signature: linear-gradient(
+    135deg,
+    #635bff 0%,
+    #a06cd5 35%,
+    #ff80b5 70%,
+    #ffb178 100%
+  );
+  --gradient-signature-soft: linear-gradient(
+    135deg,
+    rgba(99, 91, 255, 0.16) 0%,
+    rgba(160, 108, 213, 0.14) 50%,
+    rgba(255, 128, 181, 0.12) 100%
+  );
+  --gradient-glow-purple: radial-gradient(
+    circle at 30% 0%,
+    rgba(99, 91, 255, 0.18) 0%,
+    transparent 50%
+  );
+  --gradient-glow-pink: radial-gradient(
+    circle at 80% 90%,
+    rgba(255, 128, 181, 0.1) 0%,
+    transparent 45%
+  );
+
+  /* Surfaces — deep navy with subtle purple tint */
+  --bg-canvas: #0a0e1a;
+  --bg-surface-1: #11162a;
+  --bg-surface-2: #1a2040;
+  --bg-elevated: #232a4f;
+
+  /* Borders — barely-there with violet tint */
+  --border-subtle: #252b45;
+  --border-strong: #353d60;
+  --border-accent: rgba(99, 91, 255, 0.35);
+
+  /* Text */
+  --text-primary: #f5f5f7;
+  --text-secondary: #a8b0cc;
+  --text-muted: #6b7395;
+
+  /* Accent (used everywhere as --accent-primary) */
+  --accent-primary: var(--stripe-blurple);
+  --accent-secondary: var(--stripe-violet);
+
+  /* Terminal/state colors — softer Stripe-aligned palette */
+  --term-red: #ff5c8a;
+  --term-green: #5eead4;
+  --term-blue: #635bff;
+  --term-warning: #ffb178;
+
+  /* Sidebar — glassy dark with violet undertone */
+  --sidebar-canvas: color-mix(in srgb, var(--bg-canvas) 88%, var(--stripe-blurple) 12%);
+  --sidebar-panel: color-mix(in srgb, var(--bg-surface-1) 90%, var(--stripe-blurple) 10%);
+  --sidebar-card: color-mix(in srgb, var(--bg-surface-1) 92%, var(--stripe-violet) 8%);
+  --sidebar-header: color-mix(in srgb, var(--bg-surface-2) 80%, var(--stripe-blurple) 20%);
+  --sidebar-row: color-mix(in srgb, var(--bg-surface-1) 95%, var(--stripe-blurple) 5%);
+  --sidebar-row-hover: color-mix(in srgb, var(--sidebar-row) 78%, var(--stripe-blurple) 22%);
+  --sidebar-row-active: color-mix(in srgb, var(--sidebar-row) 64%, var(--stripe-blurple) 36%);
+  --sidebar-border: color-mix(in srgb, var(--border-subtle) 70%, var(--stripe-blurple) 30%);
+  --sidebar-border-strong: color-mix(in srgb, var(--border-subtle) 50%, var(--stripe-blurple) 50%);
+  --sidebar-text-muted: color-mix(in srgb, var(--text-secondary) 88%, var(--stripe-blurple) 12%);
+
+  /* Terminal panel */
+  --terminal-bg: #0e1428;
+  --terminal-header-bg-top: var(--stripe-blurple);
+  --terminal-header-bg-bottom: var(--stripe-violet);
+  --terminal-header-text: #ffffff;
+  --terminal-scrollbar-track: color-mix(in srgb, var(--terminal-bg) 88%, #050810 12%);
+  --terminal-scrollbar-thumb: color-mix(in srgb, var(--accent-primary) 40%, var(--terminal-bg) 60%);
   --terminal-scrollbar-thumb-hover: color-mix(
     in srgb,
-    var(--accent-primary) 44%,
-    var(--terminal-bg) 56%
+    var(--accent-primary) 55%,
+    var(--terminal-bg) 45%
   );
   --terminal-scrollbar-thumb-active: color-mix(
     in srgb,
-    var(--accent-primary) 54%,
-    var(--terminal-bg) 46%
+    var(--accent-primary) 70%,
+    var(--terminal-bg) 30%
   );
-  --font-main: "PP Neue Machina Plain", "PP Neue Machina", "JetBrains Mono", "IBM Plex Mono",
-    monospace;
+
+  /* Controls */
+  --control-border-strong: var(--border-strong);
+  --control-bg-strong: var(--bg-surface-1);
+
+  /* Typography — Stripe is Inter, weight 400-500, slightly tightened */
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --control-font-family: var(--font-main);
-  --control-letter-spacing: 0.06em;
-  --control-line-height: 1.2;
-  --ui-base-font-size: 18px;
+  --control-letter-spacing: 0.01em;
+  --control-line-height: 1.4;
+  --ui-base-font-size: 16px;
+
+  /* Scrollbars */
   --scrollbar-size: 10px;
-  --scrollbar-track: color-mix(in srgb, var(--bg-surface-1) 88%, #121212);
-  --scrollbar-thumb: color-mix(in srgb, var(--accent-primary) 38%, var(--border-subtle) 62%);
-  --scrollbar-thumb-hover: color-mix(in srgb, var(--accent-primary) 54%, var(--border-subtle) 46%);
-  --scrollbar-thumb-active: color-mix(in srgb, var(--accent-primary) 68%, var(--border-subtle) 32%);
+  --scrollbar-track: color-mix(in srgb, var(--bg-surface-1) 88%, var(--stripe-blurple) 4%);
+  --scrollbar-thumb: color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle) 65%);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--accent-primary) 55%, var(--border-subtle) 45%);
+  --scrollbar-thumb-active: color-mix(in srgb, var(--accent-primary) 70%, var(--border-subtle) 30%);
+
   --terminal-column-min-width: 370px;
+
+  /* Glow shadows */
+  --shadow-glow-purple: 0 8px 32px -8px rgba(99, 91, 255, 0.45),
+    0 2px 8px -2px rgba(99, 91, 255, 0.25);
+  --shadow-glow-pink: 0 8px 32px -8px rgba(255, 128, 181, 0.4);
+  --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -72,9 +136,16 @@ html {
 
 body {
   font-family: var(--font-main);
-  background: radial-gradient(circle at top right, #111111, var(--bg-canvas) 50%);
+  background:
+    var(--gradient-glow-purple),
+    var(--gradient-glow-pink),
+    radial-gradient(ellipse at center, #131838 0%, var(--bg-canvas) 65%);
+  background-attachment: fixed;
   color: var(--text-primary);
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
 }
 
 .page {
